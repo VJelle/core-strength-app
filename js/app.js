@@ -162,8 +162,8 @@ function planBuilder() {
       <section class="card">
         <h3>Your sport</h3>
         <p class="muted small">What do you train your core for? Choose up to ${MAX_SPORTS}.</p>
-        <div class="chips" role="group" aria-label="Sport">
-          ${Object.entries(SPORTS).map(([id, sp]) => `<button class="chip ${choice.sports.includes(id) ? 'on' : ''}" data-sport="${id}" aria-pressed="${choice.sports.includes(id)}">${sp.name}</button>`).join('')}
+        <div class="sport-grid" role="group" aria-label="Sport">
+          ${Object.entries(SPORTS).map(([id, sp]) => `<button class="sport-option ${choice.sports.includes(id) ? 'on' : ''}" data-sport="${id}" aria-pressed="${choice.sports.includes(id)}"><span class="check" aria-hidden="true"></span>${sp.name}</button>`).join('')}
         </div>
         ${choice.sports.map(id => `<p class="sport-why"><strong>${SPORTS[id].name}:</strong> ${SPORTS[id].why}</p>`).join('')}
       </section>

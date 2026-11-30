@@ -275,3 +275,20 @@ a { color: var(--accent); }
 .sport-why strong { color: var(--accent); }
 .ex-list.thumbs li { justify-content: flex-start; align-items: center; }
 .mini-fig { width: 64px; flex: 0 0 64px; }
+
+/* Sport list: two columns with a check box per sport */
+.sport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.sport-option {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 8px 10px; line-height: 1.2;
+  border: 1px solid var(--surface-2); border-radius: 12px;
+  background: transparent; color: var(--text);
+  font: inherit; font-size: .88rem; text-align: left; cursor: pointer;
+}
+.sport-option .check {
+  flex: 0 0 18px; height: 18px; border-radius: 5px;
+  border: 2px solid var(--muted); display: grid; place-items: center;
+}
+.sport-option.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+.sport-option.on .check { background: var(--accent); border-color: var(--accent); }
+.sport-option.on .check::after { content: ""; width: 5px; height: 10px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
