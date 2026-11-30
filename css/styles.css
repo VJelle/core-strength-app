@@ -253,15 +253,9 @@ a { color: var(--accent); }
 
 /* ---------- Exercise figures ---------- */
 .fig { display: block; width: 100%; height: auto; }
-.fig .floor { stroke: var(--surface-2); stroke-width: 3; stroke-linecap: round; }
-.fig .limb, .fig .torso, .fig .neck, .fig .ghost, .fig .arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.fig .limb { stroke: var(--text); stroke-width: 9; }
-.fig .limb.far { stroke: #6f8196; }
-.fig .torso { stroke: var(--text); stroke-width: 15; }
-.fig .neck { stroke: var(--text); stroke-width: 7; }
-.fig .head { fill: var(--text); }
-.fig .ghost { stroke: var(--accent); stroke-width: 7; opacity: .45; stroke-dasharray: 2 11; }
-.fig .arrow { stroke: var(--accent); stroke-width: 3; }
+.fig .ghost { color: var(--accent); opacity: .35; }
+.fig .arrow { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fig .arrowhead { fill: var(--accent); }
 .fig-box { background: var(--bg); border-radius: 12px; padding: 6px 10px; margin: 0 0 12px; }
 .fig-small { width: min(70vw, 260px); margin: 0 auto 4px; }
 .bullets { margin: 0 0 8px; padding-left: 20px; }
