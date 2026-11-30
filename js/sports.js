@@ -24,11 +24,23 @@ export const SPORTS = {
     weights: { 'anti-extension': 3, 'anti-rotation': 2, lateral: 2, flexion: 1, extension: 3, rotation: 0 },
     prefer: ['superman-hold', 'swimmers', 'prone-y-raise', 'glute-bridge', 'single-leg-bridge', 'plank', 'dead-bug', 'bird-dog'],
   },
+  triathlon: {
+    name: 'Triathlon',
+    why: 'One core for three sports: a streamlined body in the water, a back that lasts in the aero position, and a stable pelvis on tired legs.',
+    weights: { 'anti-extension': 3, 'anti-rotation': 3, lateral: 2, flexion: 2, extension: 3, rotation: 1 },
+    prefer: ['hollow-hold', 'swimmers', 'superman-hold', 'single-leg-bridge', 'glute-bridge', 'side-plank', 'bird-dog', 'dead-bug', 'plank', 'long-lever-plank'],
+  },
   football: {
     name: 'Football',
     why: 'Sprinting, cutting and kicking: hip and side stability (helps protect groin and hamstrings) and control of rotation.',
     weights: { 'anti-extension': 2, 'anti-rotation': 3, lateral: 3, flexion: 1, extension: 2, rotation: 2 },
     prefer: ['side-plank-leg-lift', 'side-plank', 'knee-side-plank', 'single-leg-bridge', 'shoulder-taps', 'plank-up-downs', 'bird-dog', 'russian-twist', 'dead-bug'],
+  },
+  volleyball: {
+    name: 'Volleyball',
+    why: 'A powerful arm swing for spikes and serves (rotation and fast flexion), and a stable trunk for jumping and landing.',
+    weights: { 'anti-extension': 2, 'anti-rotation': 2, lateral: 2, flexion: 2, extension: 2, rotation: 3 },
+    prefer: ['russian-twist', 'side-plank-reach', 'v-ups', 'hollow-rocks', 'reverse-crunch', 'plank', 'dead-bug', 'swimmers', 'single-leg-bridge', 'side-plank'],
   },
   racket: {
     name: 'Tennis & padel',
@@ -59,6 +71,12 @@ export const SPORTS = {
     why: 'A low, bent-over stance needs back endurance; hitting and dribbling need rotation.',
     weights: { 'anti-extension': 1, 'anti-rotation': 2, lateral: 2, flexion: 1, extension: 3, rotation: 3 },
     prefer: ['superman-hold', 'swimmers', 'prone-y-raise', 'russian-twist', 'side-plank-reach', 'side-plank', 'single-leg-bridge', 'bird-dog'],
+  },
+  skiing: {
+    name: 'Skiing',
+    why: 'Stay balanced and in control over your skis: side stability for edging, and a strong trunk to absorb bumps and turns.',
+    weights: { 'anti-extension': 2, 'anti-rotation': 3, lateral: 3, flexion: 1, extension: 2, rotation: 1 },
+    prefer: ['side-plank', 'side-plank-leg-lift', 'knee-side-plank', 'single-leg-bridge', 'bird-dog', 'shoulder-taps', 'bear-hold', 'plank', 'dead-bug', 'glute-bridge'],
   },
   strength: {
     name: 'Strength training',
