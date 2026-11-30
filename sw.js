@@ -1,10 +1,10 @@
 // Offline support: network first (always fresh when online), cached copy when offline.
 // Bump CACHE when the list of files changes.
-const CACHE = 'core-v1';
+const CACHE = 'core-v2';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
   './js/app.js', './js/store.js', './js/logic.js', './js/exercises.js',
-  './js/test.js', './js/workout.js', './js/ui.js', './js/cues.js',
+  './js/test.js', './js/workout.js', './js/ui.js', './js/cues.js', './js/figures.js',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

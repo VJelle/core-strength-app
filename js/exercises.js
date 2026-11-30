@@ -60,7 +60,7 @@ export const EXERCISES = [
   {
     id: 'knee-side-plank', name: 'Kneeling side plank', category: 'lateral', level: 1, sides: true, testRef: 'side', testScale: 1.5,
     description: 'Lie on your side on one forearm with knees bent. Lift your hips so you form a line from knees to head.',
-    cues: ['Elbow under shoulder', 'Push the hips forward, not back', 'Top hand on hip'],
+    cues: ['Elbow under shoulder', 'Push the hips forward, not back', 'Top arm to the ceiling, or hand on hip'],
     easier: 'Shorter holds with short breaks.',
     harder: 'Straighten the legs into a full side plank.',
   },

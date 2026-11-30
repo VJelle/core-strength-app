@@ -9,31 +9,81 @@ import { EXERCISES, byId } from './exercises.js';
 export const BREAK_DAYS = 30;
 
 // thresholds: seconds needed for score 2, 3, 4 and 5 (below the first = score 1)
+// setup: how to get into position; watch: attention points while holding; stop: when to tap Stop.
+// fig: which exercise illustration to show (mirror flips it for the other side).
 export const TESTS = [
   {
-    key: 'plank', name: 'Forearm plank', thresholds: [20, 45, 75, 120],
-    setup: 'Forearms on the floor, elbows under your shoulders, legs straight. Body in one straight line from heels to head.',
-    stop: 'Stop when your hips sag or rise, or you cannot keep a straight line.',
+    key: 'plank', name: 'Forearm plank', fig: 'plank', thresholds: [20, 45, 75, 120],
+    setup: [
+      'Forearms on the floor, elbows right under your shoulders',
+      'Legs straight, feet hip-width apart, up on your toes',
+      'Body in one straight line from heels to head',
+    ],
+    watch: [
+      'Squeeze your glutes and thighs',
+      'Pull your belly button in gently',
+      'Look at the floor, keep your neck long',
+      'Keep breathing calmly — do not hold your breath',
+    ],
+    stop: 'Your hips sag or rise, or you can no longer keep a straight line.',
   },
   {
-    key: 'sideL', name: 'Side plank — left side', group: 'side', thresholds: [15, 30, 50, 75],
-    setup: 'Lie on your left side on your left forearm, legs straight and stacked. Lift your hips into a straight line.',
-    stop: 'Stop when your hips drop towards the floor.',
+    key: 'sideL', name: 'Side plank — left side', group: 'side', fig: 'side-plank', thresholds: [15, 30, 50, 75],
+    setup: [
+      'Lie on your left side, left elbow right under your shoulder',
+      'Legs straight and stacked on top of each other',
+      'Lift your hips so your body forms a straight line',
+    ],
+    watch: [
+      'Push your hips up and slightly forward',
+      'Do not roll forwards or backwards',
+      'Top arm to the ceiling or hand on your hip',
+      'Keep breathing calmly',
+    ],
+    stop: 'Your hips drop towards the floor.',
   },
   {
-    key: 'sideR', name: 'Side plank — right side', group: 'side', thresholds: [15, 30, 50, 75],
-    setup: 'Lie on your right side on your right forearm, legs straight and stacked. Lift your hips into a straight line.',
-    stop: 'Stop when your hips drop towards the floor.',
+    key: 'sideR', name: 'Side plank — right side', group: 'side', fig: 'side-plank', mirror: true, thresholds: [15, 30, 50, 75],
+    setup: [
+      'Lie on your right side, right elbow right under your shoulder',
+      'Legs straight and stacked on top of each other',
+      'Lift your hips so your body forms a straight line',
+    ],
+    watch: [
+      'Push your hips up and slightly forward',
+      'Do not roll forwards or backwards',
+      'Top arm to the ceiling or hand on your hip',
+      'Keep breathing calmly',
+    ],
+    stop: 'Your hips drop towards the floor.',
   },
   {
-    key: 'hollow', name: 'Hollow hold', thresholds: [10, 20, 35, 60],
-    setup: 'Lie on your back, press your lower back into the floor, then lift your shoulders and straight legs off the floor. Arms by your sides.',
-    stop: 'Stop the moment your lower back lifts off the floor.',
+    key: 'hollow', name: 'Hollow hold', fig: 'hollow-hold', thresholds: [10, 20, 35, 60],
+    setup: [
+      'Lie on your back, arms stretched overhead (or by your sides)',
+      'Press your lower back firmly into the floor',
+      'Lift shoulders and straight legs a little off the floor',
+    ],
+    watch: [
+      'Your lower back stays pressed down the whole time',
+      'Body makes a shallow banana shape',
+      'Chin slightly tucked',
+      'Legs higher = easier, lower = harder',
+    ],
+    stop: 'Your lower back lifts off the floor.',
   },
   {
-    key: 'superman', name: 'Superman hold', thresholds: [20, 40, 70, 100],
-    setup: 'Lie face down, arms stretched overhead. Lift arms, chest and legs a few centimetres off the floor.',
-    stop: 'Stop when your arms or legs touch the floor.',
+    key: 'superman', name: 'Superman hold', fig: 'superman-hold', thresholds: [20, 40, 70, 100],
+    setup: [
+      'Lie face down, arms stretched out in front of you',
+      'Lift arms, chest and legs a few centimetres off the floor',
+    ],
+    watch: [
+      'Look at the floor, keep your neck long',
+      'Squeeze your glutes',
+      'Lift only a little — no big arch in your lower back',
+    ],
+    stop: 'Your arms or legs touch the floor.',
   },
 ];
 

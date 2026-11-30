@@ -5,6 +5,7 @@ import {
 } from './logic.js';
 import { EXERCISES, CATEGORIES, LEVELS, byId } from './exercises.js';
 import { setView, view, go, esc, fmtDate, LEVEL_NAMES } from './ui.js';
+import { figure } from './figures.js';
 import { renderTest } from './test.js';
 import { renderWorkout } from './workout.js';
 
@@ -198,6 +199,7 @@ function library() {
       <ul class="lib-list">
         ${list.map(e => `
           <li><a href="#/exercise/${e.id}">
+            <span class="lib-thumb">${figure(e.id)}</span>
             <span class="lib-name">${esc(e.name)}</span>
             <span class="badge l${e.level}">${LEVELS[e.level]}</span>
             <span class="muted small">${CATEGORIES[e.category]}${e.sides ? ' · each side' : ''}</span>
@@ -221,9 +223,10 @@ function exerciseDetail(id) {
     <header class="topbar"><button class="icon-btn" data-act="back" aria-label="Back">←</button><h1>${esc(e.name)}</h1><span></span></header>
     <section class="card">
       <p><span class="badge l${e.level}">${LEVELS[e.level]}</span> <span class="muted">${CATEGORIES[e.category]}${e.sides ? ' · each side' : ''}</span></p>
+      <div class="fig-box">${figure(e.id)}</div>
       <p>${esc(e.description)}</p>
-      <h3>Form cues</h3>
-      <ul class="cues left">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <h3>Pay attention</h3>
+      <ul class="bullets">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
       ${e.easier ? `<h3>Easier</h3><p>${esc(e.easier)}</p>` : ''}
       ${e.harder ? `<h3>Harder</h3><p>${esc(e.harder)}</p>` : ''}
     </section>

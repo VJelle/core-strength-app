@@ -3,6 +3,7 @@
 import { getState, update, uid } from './store.js';
 import { TESTS, evaluateTest, testRequirement, planProgress, fmtClock } from './logic.js';
 import { setView, view, go, esc, ring, LEVEL_NAMES } from './ui.js';
+import { figure } from './figures.js';
 import { unlockAudio, countdownCue, startCue, doneCue, keepAwake } from './cues.js';
 
 const REST_BETWEEN = 60;
@@ -45,8 +46,13 @@ export function renderTest() {
       <header class="topbar"><button class="icon-btn" data-act="quit" aria-label="Close">✕</button><h1>${stepLabel()}</h1><span></span></header>
       <section class="card">
         <h2>${esc(t.name)}</h2>
-        <p><strong>Position:</strong> ${esc(t.setup)}</p>
-        <p><strong>Stop:</strong> ${esc(t.stop)}</p>
+        <div class="fig-box">${figure(t.fig, { mirror: t.mirror })}</div>
+        <h3>Position</h3>
+        <ul class="bullets">${t.setup.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h3>Pay attention</h3>
+        <ul class="bullets">${t.watch.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h3>Stop when</h3>
+        <ul class="bullets stop"><li>${esc(t.stop)}</li></ul>
       </section>
       <p class="muted center">Get into position. After you tap Start, you have ${COUNTDOWN} seconds before the clock runs.</p>
       <button class="btn primary big" data-act="start">Start</button>
@@ -59,6 +65,7 @@ export function renderTest() {
       <header class="topbar"><span></span><h1>${stepLabel()}</h1><span></span></header>
       <p class="phase prep">Get into position</p>
       <h2 class="center">${esc(test().name)}</h2>
+      <div class="fig-small">${figure(test().fig, { mirror: test().mirror })}</div>
       ${ring(left / COUNTDOWN, left, "", "prep")}
     `, { focus: true });
     draw();
@@ -78,8 +85,9 @@ export function renderTest() {
       <header class="topbar"><span></span><h1>${stepLabel()}</h1><span></span></header>
       <p class="phase work">Hold!</p>
       <h2 class="center">${esc(test().name)}</h2>
+      <div class="fig-small">${figure(test().fig, { mirror: test().mirror })}</div>
       <div class="stopwatch" id="sw">0:00</div>
-      <p class="muted center">${esc(test().stop)}</p>
+      <p class="muted center"><strong>Stop when:</strong> ${esc(test().stop)}</p>
       <button class="btn danger huge" data-act="stopwatch">Stop</button>
     `, { focus: true });
     const sw = document.getElementById('sw');
@@ -121,6 +129,7 @@ export function renderTest() {
       <p class="phase rest">Rest</p>
       ${ring(left / REST_BETWEEN, fmtClock(left), "", "rest")}
       <p class="center">Next: <strong>${esc(next.name)}</strong></p>
+      <div class="fig-small">${figure(next.fig, { mirror: next.mirror })}</div>
       <button class="btn big" data-act="skiprest">I'm ready</button>
     `, { focus: true });
     draw();

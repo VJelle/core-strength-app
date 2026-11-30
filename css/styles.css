@@ -135,13 +135,13 @@ a { color: var(--accent); }
 
 .lib-list { list-style: none; padding: 0; margin: 0; }
 .lib-list a {
-  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px;
+  display: grid; grid-template-columns: 84px 1fr auto; gap: 2px 12px; align-items: center;
   padding: 14px 16px; margin-bottom: 8px;
   background: var(--surface); border-radius: 12px;
   color: var(--text); text-decoration: none;
 }
 .lib-name { font-weight: 600; }
-.lib-list .muted { grid-column: 1 / -1; }
+.lib-list .muted { grid-column: 2 / -1; }
 
 .badge { font-size: .75rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; background: var(--surface-2); white-space: nowrap; align-self: start; }
 .badge.l1 { color: #8ff0bd; }
@@ -250,3 +250,24 @@ a { color: var(--accent); }
 
 .ring.rest .ring-fill { stroke: var(--rest); }
 .ring.prep .ring-fill { stroke: var(--prep); }
+
+/* ---------- Exercise figures ---------- */
+.fig { display: block; width: 100%; height: auto; }
+.fig .floor { stroke: var(--surface-2); stroke-width: 3; stroke-linecap: round; }
+.fig .limb, .fig .torso, .fig .neck, .fig .ghost, .fig .arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .limb { stroke: var(--text); stroke-width: 9; }
+.fig .limb.far { stroke: #6f8196; }
+.fig .torso { stroke: var(--text); stroke-width: 15; }
+.fig .neck { stroke: var(--text); stroke-width: 7; }
+.fig .head { fill: var(--text); }
+.fig .ghost { stroke: var(--accent); stroke-width: 7; opacity: .45; stroke-dasharray: 2 11; }
+.fig .arrow { stroke: var(--accent); stroke-width: 3; }
+.fig-box { background: var(--bg); border-radius: 12px; padding: 6px 10px; margin: 0 0 12px; }
+.fig-small { width: min(70vw, 260px); margin: 0 auto 4px; }
+.bullets { margin: 0 0 8px; padding-left: 20px; }
+.bullets li { padding: 2px 0; }
+.bullets li::marker { color: var(--accent); }
+.bullets.stop li::marker { color: var(--danger); }
+.lib-thumb { grid-row: 1 / span 2; width: 84px; align-self: center; }
+.fig-small + .ring { width: min(56vw, 220px); margin-top: 0; }
+.ex-title { min-height: 1.6em; margin-bottom: 4px; }
