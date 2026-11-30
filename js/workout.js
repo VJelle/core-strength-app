@@ -3,7 +3,7 @@ import { getState, update, uid } from './store.js';
 import { buildSession, planProgress, latestAssessment, adjustDifficulty, stats, fmtClock, fmtMinutes, exName, sameDay } from './logic.js';
 import { byId } from './exercises.js';
 import { setView, view, go, esc, ring } from './ui.js';
-import { figure } from './figures.js';
+import { animatedFigure } from './figures.js';
 import { unlockAudio, countdownCue, startCue, restCue, doneCue, keepAwake } from './cues.js';
 
 export function renderWorkout() {
@@ -88,7 +88,7 @@ export function renderWorkout() {
       <div class="progress"><div style="width:${(doneSec / session.totalSec) * 100}%"></div></div>
       <p class="phase ${phaseClass}">${esc(phase)}</p>
       <h2 class="center ex-title">${ex ? esc(ex.name) : next ? `Next: ${esc(next.name)}` : ''}${s.side ? ` <span class="side">${s.side}</span>` : ''}</h2>
-      ${shown ? `<div class="fig-small">${figure(shown.id, { mirror: s.side === 'Right' })}</div>` : ''}
+      ${shown ? `<div class="fig-small">${animatedFigure(shown.id, { mirror: s.side === 'Right' })}</div>` : ''}
       ${ring(remaining / (s.dur * 1000), left, paused ? 'paused' : '', phaseClass)}
       ${shown?.cues ? `<ul class="cues">${shown.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       <div class="controls">

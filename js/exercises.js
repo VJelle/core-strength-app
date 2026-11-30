@@ -227,4 +227,47 @@ export const EXERCISES = [
   },
 ];
 
+// Muscles each exercise works most (shown highlighted on the figure).
+export const MUSCLES = {
+  abs: 'Front abs (rectus abdominis)',
+  deep: 'Deep core (transverse abdominis)',
+  obliques: 'Obliques (sides)',
+  lowerBack: 'Lower back',
+  glutes: 'Glutes',
+  hipFlexors: 'Hip flexors',
+  shoulders: 'Shoulders',
+};
+
+const MUSCLES_BY_ID = {
+  'cat-cow': ['lowerBack', 'abs'],
+  'pelvic-tilt': ['deep', 'abs'],
+  'dead-bug': ['abs', 'deep'],
+  'knee-plank': ['abs', 'deep'],
+  plank: ['abs', 'deep', 'shoulders'],
+  'long-lever-plank': ['abs', 'deep', 'shoulders'],
+  'bear-hold': ['abs', 'deep', 'shoulders'],
+  'bird-dog': ['lowerBack', 'glutes', 'deep'],
+  'shoulder-taps': ['obliques', 'abs', 'shoulders'],
+  'bear-shoulder-taps': ['obliques', 'deep', 'shoulders'],
+  'plank-up-downs': ['abs', 'obliques', 'shoulders'],
+  'knee-side-plank': ['obliques', 'glutes'],
+  'side-plank': ['obliques', 'glutes'],
+  'side-plank-leg-lift': ['obliques', 'glutes'],
+  'side-plank-reach': ['obliques', 'abs', 'shoulders'],
+  'heel-taps': ['abs', 'deep'],
+  'hollow-hold': ['abs', 'deep', 'hipFlexors'],
+  'hollow-rocks': ['abs', 'hipFlexors'],
+  'reverse-crunch': ['abs', 'hipFlexors'],
+  'v-ups': ['abs', 'hipFlexors'],
+  'glute-bridge': ['glutes', 'lowerBack'],
+  'single-leg-bridge': ['glutes', 'lowerBack', 'obliques'],
+  'superman-hold': ['lowerBack', 'glutes'],
+  swimmers: ['lowerBack', 'glutes', 'shoulders'],
+  'prone-y-raise': ['lowerBack', 'shoulders'],
+  'knee-windshield-wipers': ['obliques', 'abs'],
+  'windshield-wipers': ['obliques', 'abs'],
+  'russian-twist': ['obliques', 'abs'],
+};
+EXERCISES.forEach(e => { e.muscles = MUSCLES_BY_ID[e.id] || []; });
+
 export const byId = Object.fromEntries(EXERCISES.map(e => [e.id, e]));

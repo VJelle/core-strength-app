@@ -286,3 +286,32 @@ a { color: var(--accent); }
 .sport-option.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
 .sport-option.on .check { background: var(--accent); border-color: var(--accent); }
 .sport-option.on .check::after { content: ""; width: 5px; height: 10px; border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+
+/* Form check (do / don't) */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.form-card { margin: 0; background: var(--bg); border-radius: 10px; padding: 4px 4px 6px; border: 1px solid transparent; }
+.form-card.ok { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.form-card.bad { border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.form-card figcaption { font-size: .78rem; line-height: 1.25; padding: 2px 4px 0; }
+.form-card.ok figcaption { color: var(--accent); font-weight: 600; }
+.form-card.bad figcaption { color: var(--danger); }
+.fig .guide { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; opacity: .9; }
+.fig .guide.bad { stroke: var(--danger); }
+.badge-mark circle { stroke: none; }
+.badge-mark.ok circle { fill: var(--accent); }
+.badge-mark.bad circle { fill: var(--danger); }
+.badge-mark polyline, .badge-mark path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Muscles worked */
+.fig .muscles { fill: #ff4d4d; opacity: .6; }
+.muscle-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.muscle-tag { font-size: .8rem; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, #ff4d4d 18%, transparent); color: #ffb0b0; }
+
+/* Your athlete */
+.avatar-row { margin: 10px 0 4px; }
+.avatar-label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--surface-2); background: var(--c); cursor: pointer; padding: 0; }
+.swatch.on { border-color: var(--text); box-shadow: 0 0 0 3px var(--accent); }
+
+.fig-anim { display: block; }

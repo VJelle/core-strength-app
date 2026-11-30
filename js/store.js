@@ -4,7 +4,7 @@ const KEY = 'core-strength-app-v1';
 
 const DEFAULT_STATE = {
   version: 1,
-  settings: { sound: true, vibration: true },
+  settings: { sound: true, vibration: true, avatar: { skin: 'light', hair: 'brown', hairStyle: 'short', shirt: 'blue' } },
   assessments: [], // { id, date, results: { plank, sideL, sideR, hollow, superman }, score, level }
   plan: null,      // { id, createdAt, level, sessionMinutes, daysPerWeek, weeks, difficulty }
   sessions: [],    // { id, date, planId, number, week, durationSec, exercises: [ids], feedback }

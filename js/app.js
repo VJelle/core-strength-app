@@ -4,8 +4,8 @@ import {
   fmtClock, fmtMinutes, exName, BREAK_DAYS,
 } from './logic.js';
 import { EXERCISES, CATEGORIES, LEVELS, byId } from './exercises.js';
-import { setView, view, go, esc, fmtDate, LEVEL_NAMES } from './ui.js';
-import { figure } from './figures.js';
+import { setView, view, go, esc, fmtDate, LEVEL_NAMES, formCheckHtml, musclesHtml } from './ui.js';
+import { figure, animatedFigure, setAvatar, AVATAR_OPTIONS } from './figures.js';
 import { SPORTS, sportProfile } from './sports.js';
 import { renderTest } from './test.js';
 import { renderWorkout } from './workout.js';
@@ -29,6 +29,7 @@ const routes = {
 
 function router() {
   if (cleanup) { cleanup(); cleanup = null; }
+  setAvatar(getState().settings.avatar);
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
   const route = routes[name] || home;
   cleanup = route(arg) || null;
@@ -254,13 +255,15 @@ function exerciseDetail(id) {
     <header class="topbar"><button class="icon-btn" data-act="back" aria-label="Back">←</button><h1>${esc(e.name)}</h1><span></span></header>
     <section class="card">
       <p><span class="badge l${e.level}">${LEVELS[e.level]}</span> <span class="muted">${CATEGORIES[e.category]}${e.sides ? ' · each side' : ''}</span></p>
-      <div class="fig-box">${figure(e.id)}</div>
+      <div class="fig-box">${animatedFigure(e.id)}</div>
       <p>${esc(e.description)}</p>
       <h3>Pay attention</h3>
       <ul class="bullets">${e.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      ${formCheckHtml(e.id)}
       ${e.easier ? `<h3>Easier</h3><p>${esc(e.easier)}</p>` : ''}
       ${e.harder ? `<h3>Harder</h3><p>${esc(e.harder)}</p>` : ''}
     </section>
+    <section class="card">${musclesHtml(e.id)}</section>
   `);
   const onClick = ev => { if (ev.target.closest('[data-act="back"]')) history.back(); };
   view().addEventListener('click', onClick);
@@ -331,6 +334,17 @@ function settings() {
         <label class="toggle"><span>Vibration</span><input type="checkbox" data-setting="vibration" ${s.vibration ? 'checked' : ''}></label>
       </section>
       <section class="card">
+        <h3>Your athlete</h3>
+        <p class="muted small">How the athlete in the exercise pictures looks.</p>
+        <div class="fig-box">${animatedFigure('bird-dog')}</div>
+        ${swatchRow('skin', 'Skin tone', s.avatar)}
+        ${swatchRow('hair', 'Hair colour', s.avatar)}
+        <div class="avatar-row"><span class="avatar-label">Hair style</span>
+          <div class="chips">${Object.entries(AVATAR_OPTIONS.hairStyle).map(([k, v]) => `<button class="chip ${s.avatar.hairStyle === k ? 'on' : ''}" data-avatar="hairStyle" data-val="${k}">${v}</button>`).join('')}</div>
+        </div>
+        ${swatchRow('shirt', 'Shirt colour', s.avatar)}
+      </section>
+      <section class="card">
         <h3>Training</h3>
         <button class="btn" data-go="#/test">Retake the core test</button>
         <button class="btn" data-go="#/plan">Change or restart plan</button>
@@ -347,6 +361,13 @@ function settings() {
   };
 
   const onClick = e => {
+    const choice = e.target.closest('[data-avatar]');
+    if (choice) {
+      update(s => { s.settings.avatar = { ...s.settings.avatar, [choice.dataset.avatar]: choice.dataset.val }; });
+      setAvatar(getState().settings.avatar);
+      draw();
+      return;
+    }
     const el = e.target.closest('[data-act],[data-go]');
     if (!el) return;
     if (el.dataset.go) { go(el.dataset.go); return; }
@@ -378,6 +399,17 @@ function settings() {
   view().addEventListener('change', onChange);
   draw();
   return () => { view().removeEventListener('click', onClick); view().removeEventListener('change', onChange); };
+}
+
+function swatchRow(key, label, current) {
+  return `
+    <div class="avatar-row"><span class="avatar-label">${label}</span>
+      <div class="swatches" role="group" aria-label="${label}">
+        ${Object.entries(AVATAR_OPTIONS[key]).map(([k, color]) => `
+          <button class="swatch ${current[key] === k ? 'on' : ''}" data-avatar="${key}" data-val="${k}"
+            style="--c:${color}" aria-label="${label}: ${k}" aria-pressed="${current[key] === k}"></button>`).join('')}
+      </div>
+    </div>`;
 }
 
 // ---------------------------------------------------------------------------

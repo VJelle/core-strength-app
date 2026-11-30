@@ -32,6 +32,11 @@ HTTPS, so for daily use host it, for example on GitHub Pages.)
 6. **Feedback.** After each session you rate it "too easy / just right / too hard", which
    nudges the intensity of the next sessions (75%–130%).
 7. **Progress.** Week streak, sessions, minutes, test history with changes, session log.
+8. **Exercise pictures** (`js/figures.js`). Every exercise is drawn as SVG from a few joint
+   positions: shaded athlete on a mat, side view (front view for side planks and the Russian
+   twist). Moving exercises are animated between keyframes, holds "breathe". Ten exercises have
+   do/don't pictures with an alignment line, every exercise page highlights the muscles worked,
+   and Settings lets you choose the athlete's skin tone, hair and shirt.
 
 ## Files
 

@@ -29,3 +29,34 @@ export function ring(fraction, label, sub = '', phase = 'work') {
       <div class="ring-label"><span class="ring-time">${label}</span>${sub ? `<span class="ring-sub">${sub}</span>` : ''}</div>
     </div>`;
 }
+
+// ---------------------------------------------------------------------------
+// Exercise picture blocks
+// ---------------------------------------------------------------------------
+import { figure, formExamples } from './figures.js';
+import { byId, MUSCLES } from './exercises.js';
+
+// "Do / don't" pictures with an alignment line. Empty when the exercise has none.
+export function formCheckHtml(id, { mirror = false, title = 'Form check' } = {}) {
+  const examples = formExamples(id, { mirror });
+  if (!examples.length) return '';
+  return `
+    <h3>${title}</h3>
+    <div class="form-grid">
+      ${examples.map(x => `
+        <figure class="form-card ${x.ok ? 'ok' : 'bad'}">
+          ${x.svg}
+          <figcaption>${x.ok ? '✓ Do' : `✗ ${esc(x.label)}`}</figcaption>
+        </figure>`).join('')}
+    </div>`;
+}
+
+// Figure with the working muscles highlighted, plus their names.
+export function musclesHtml(id) {
+  const ex = byId[id];
+  if (!ex?.muscles?.length) return '';
+  return `
+    <h3>Muscles worked</h3>
+    <div class="fig-box">${figure(id, { muscles: ex.muscles, hideCues: true })}</div>
+    <div class="muscle-tags">${ex.muscles.map(m => `<span class="muscle-tag">${esc(MUSCLES[m])}</span>`).join('')}</div>`;
+}
