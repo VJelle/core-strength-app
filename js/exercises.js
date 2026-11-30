@@ -6,6 +6,7 @@
 //   lateral         - resist bending sideways (side planks)
 //   flexion         - curl the trunk (hollow, reverse crunch)
 //   extension       - back of the body (supermans, bridges)
+//   rotation        - controlled twisting (racket sports, golf, throwing)
 //   warmup          - mobility used at the start of every session
 // level: 1 beginner, 2 intermediate, 3 advanced (0 = warm-up)
 // sides: true when the exercise is done once per side (left, then right)
@@ -17,6 +18,7 @@ export const CATEGORIES = {
   lateral: 'Lateral (side)',
   flexion: 'Flexion',
   extension: 'Back & glutes',
+  rotation: 'Rotation',
   warmup: 'Warm-up',
 };
 
@@ -193,6 +195,35 @@ export const EXERCISES = [
     cues: ['Shoulder blades back and down', 'Glutes squeezed', 'Look at the floor'],
     easier: 'Superman hold.',
     harder: 'Pulse the arms up and down at the top.',
+  },
+  // ---------- Rotation ----------
+  {
+    id: 'knee-windshield-wipers', name: 'Windshield wipers (bent knees)', category: 'rotation', level: 1,
+    description: 'Lie on your back, arms out to the sides, knees bent at 90° in the air. Slowly lower both knees to one side, bring them back to the middle and go to the other side.',
+    cues: ['Both shoulders stay on the floor', 'Knees stay together', 'Only go as far as you can control'],
+    easier: 'Keep your feet on the floor and let the knees drop side to side.',
+    harder: 'Straight legs (windshield wipers).',
+  },
+  {
+    id: 'russian-twist', name: 'Russian twist', category: 'rotation', level: 2,
+    description: 'Sit with knees bent and heels on the floor. Lean back about 45° with a long, straight back. Turn your chest to one side and touch the floor beside your hip, then turn to the other side.',
+    cues: ['Rotate from your ribs, not just your arms', 'Back stays long — no rounding', 'Breathe out on each turn'],
+    easier: 'Lean back less.',
+    harder: 'Lift your feet off the floor, or hold a weight.',
+  },
+  {
+    id: 'side-plank-reach', name: 'Side plank reach-through', category: 'rotation', level: 2, sides: true,
+    description: 'From a side plank, reach your top arm under your body while turning your chest to the floor, then open back up and reach to the ceiling.',
+    cues: ['Hips stay high the whole time', 'Follow your hand with your eyes', 'Slow and controlled'],
+    easier: 'Do it from a kneeling side plank.',
+    harder: 'Hold a light weight in the top hand.',
+  },
+  {
+    id: 'windshield-wipers', name: 'Windshield wipers', category: 'rotation', level: 3,
+    description: 'Lie on your back, arms out to the sides, legs straight up to the ceiling. Lower both legs to one side with control, bring them back up and go to the other side.',
+    cues: ['Shoulders glued to the floor', 'Legs stay together and straight', 'Lower slowly, 3 seconds each way'],
+    easier: 'Bend your knees (bent-knee windshield wipers).',
+    harder: 'Lower the legs all the way to just above the floor.',
   },
 ];
 

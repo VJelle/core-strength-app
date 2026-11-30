@@ -1,5 +1,6 @@
 // Training logic: fitness test scoring, the retest rule, plan generation and progress stats.
 import { EXERCISES, byId } from './exercises.js';
+import { sportProfile } from './sports.js';
 
 // ---------------------------------------------------------------------------
 // Fitness test
@@ -161,19 +162,40 @@ export function buildSession(plan, assessment, number) {
   const base = BASE[L];
   const d = plan.difficulty || 1;
 
-  // Which core functions to train. Short sessions alternate flexion and extension.
-  let cats = ['anti-extension', 'anti-rotation', 'lateral', 'flexion', 'extension'];
-  if (plan.sessionMinutes <= 10) cats = cats.filter(c => c !== (number % 2 ? 'extension' : 'flexion'));
+  // Which core functions to train: more slots for what the athlete's sport needs most.
+  const profile = sportProfile(plan.sports);
+  const slots = plan.sessionMinutes <= 10 ? 4 : plan.sessionMinutes >= 30 ? 6 : 5;
+  const cats = allocateSlots(profile.weights, slots, number);
 
   // In the second half of the plan, one exercise per session moves up a level.
   const stepUpIdx = p >= 0.5 && L < 3 ? number % cats.length : -1;
 
+  // Candidate lists per function, best first:
+  // sport-specific at the athlete's level → sport-specific one level lower → any at the athlete's level → any.
+  const candidates = (cat, maxLevel) => {
+    const pool = EXERCISES.filter(e => e.category === cat && e.level >= 1 && e.level <= maxLevel);
+    const top = Math.max(...pool.map(e => e.level));
+    const pref = lvl => pool.filter(e => profile.prefer.has(e.id) && e.level === lvl);
+    return [pref(top), pref(top - 1), pool.filter(e => e.level === top), pool].filter(list => list.length);
+  };
+  const byWeight = Object.keys(profile.weights).filter(c => profile.weights[c] > 0)
+    .sort((a, b) => profile.weights[b] - profile.weights[a]);
+
+  const used = new Set();
   const exercises = cats.map((cat, i) => {
     const maxLevel = i === stepUpIdx ? L + 1 : L;
-    const pool = EXERCISES.filter(e => e.category === cat && e.level <= maxLevel);
-    const top = Math.max(...pool.map(e => e.level));
-    const options = pool.filter(e => e.level === top);
-    const ex = options[(number + i) % options.length];
+    // Rotate through each list per session for variety, and never repeat an exercise in one session.
+    // If this function has run out of exercises, use the next most important function instead.
+    let ex = null;
+    for (const c of [cat, ...byWeight.filter(c => c !== cat)]) {
+      for (const list of candidates(c, maxLevel)) {
+        const start = (number + i) % list.length;
+        ex = [...list.slice(start), ...list.slice(0, start)].find(e => !used.has(e.id));
+        if (ex) break;
+      }
+      if (ex) break;
+    }
+    used.add(ex.id);
     return { id: ex.id, ...workTimes(ex, assessment, base.work + 10 * p, p, d) };
   });
 
@@ -189,6 +211,29 @@ export function buildSession(plan, assessment, number) {
   session.timeline = buildTimeline(session);
   session.totalSec = session.timeline.reduce((t, s) => t + s.dur, 0);
   return session;
+}
+
+const CATEGORY_ORDER = ['anti-extension', 'anti-rotation', 'lateral', 'rotation', 'flexion', 'extension'];
+
+// Share the session's exercise slots between core functions by weight (highest-averages method).
+// Equal weights take turns from session to session, so lower-priority functions still come by.
+// A function with a high weight can get two slots; the second ones go at the end of the circuit.
+export function allocateSlots(weights, slots, number = 1) {
+  const cats = CATEGORY_ORDER.filter(c => (weights[c] || 0) > 0);
+  const seats = Object.fromEntries(cats.map(c => [c, 0]));
+  for (let s = 0; s < slots; s++) {
+    let best = null;
+    cats.forEach((c, i) => {
+      const q = weights[c] / (seats[c] + 1);
+      const tie = (i - number + cats.length * 100) % cats.length; // rotates per session
+      if (!best || q > best.q || (q === best.q && tie < best.tie)) best = { c, q, tie };
+    });
+    seats[best.c]++;
+  }
+  const first = CATEGORY_ORDER.filter(c => seats[c] >= 1);
+  const second = CATEGORY_ORDER.filter(c => seats[c] >= 2);
+  const third = CATEGORY_ORDER.filter(c => seats[c] >= 3);
+  return [...first, ...second, ...third];
 }
 
 function workTimes(ex, assessment, baseWork, p, d) {

@@ -271,3 +271,7 @@ a { color: var(--accent); }
 .lib-thumb { grid-row: 1 / span 2; width: 84px; align-self: center; }
 .fig-small + .ring { width: min(56vw, 220px); margin-top: 0; }
 .ex-title { min-height: 1.6em; margin-bottom: 4px; }
+.sport-why { font-size: .9rem; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--bg); }
+.sport-why strong { color: var(--accent); }
+.ex-list.thumbs li { justify-content: flex-start; align-items: center; }
+.mini-fig { width: 64px; flex: 0 0 64px; }

@@ -6,6 +6,7 @@ import {
 import { EXERCISES, CATEGORIES, LEVELS, byId } from './exercises.js';
 import { setView, view, go, esc, fmtDate, LEVEL_NAMES } from './ui.js';
 import { figure } from './figures.js';
+import { SPORTS, sportProfile } from './sports.js';
 import { renderTest } from './test.js';
 import { renderWorkout } from './workout.js';
 
@@ -90,7 +91,7 @@ function home() {
       const s = buildSession(state.plan, last, prog.nextNumber);
       main = `
         <section class="card hero">
-          <p class="muted small">Week ${s.week} of ${state.plan.weeks} · Session ${s.number} of ${prog.total}</p>
+          <p class="muted small">Week ${s.week} of ${state.plan.weeks} · Session ${s.number} of ${prog.total} · ${esc(sportProfile(state.plan.sports).name)}</p>
           <h2>Today's workout</h2>
           <div class="meta-row"><span>≈ ${fmtMinutes(s.totalSec)}</span><span>${s.exercises.length} exercises</span><span>${s.rounds} round${s.rounds > 1 ? 's' : ''}</span></div>
           <ul class="ex-list compact">${s.exercises.map(e => `<li>${esc(exName(e.id))}<span>${e.workR ? `L ${e.work}s · R ${e.workR}s` : `${e.work}s`}</span></li>`).join('')}</ul>
@@ -132,7 +133,21 @@ function planBuilder() {
     sessionMinutes: state.plan?.sessionMinutes || 15,
     daysPerWeek: state.plan?.daysPerWeek || 3,
     weeks: state.plan?.weeks || 6,
+    sports: [...(state.plan?.sports || ['general'])],
   };
+  const MAX_SPORTS = 2;
+  const current = state.plan && !planProgress(state).finished ? state.plan : null;
+  // Only the sport changed? Then update the current plan and keep its progress.
+  const onlySportChanged = () => current
+    && ['level', 'sessionMinutes', 'daysPerWeek', 'weeks'].every(k => current[k] === choice[k]);
+
+  function toggleSport(id) {
+    if (id === 'general') { choice.sports = ['general']; return; }
+    let list = choice.sports.filter(s => s !== 'general');
+    if (list.includes(id)) list = list.filter(s => s !== id);
+    else list = [...list, id].slice(-MAX_SPORTS); // keep the latest two
+    choice.sports = list.length ? list : ['general'];
+  }
 
   const chips = (key, options, label) => `
     <div class="chips" role="group" aria-label="${label}">
@@ -144,6 +159,14 @@ function planBuilder() {
     const previewLast = buildSession({ ...choice, difficulty: 1 }, last, choice.weeks * choice.daysPerWeek);
     setView(`
       <header class="topbar"><button class="icon-btn" data-go="#/" aria-label="Back">←</button><h1>Your plan</h1><span></span></header>
+      <section class="card">
+        <h3>Your sport</h3>
+        <p class="muted small">What do you train your core for? Choose up to ${MAX_SPORTS}.</p>
+        <div class="chips" role="group" aria-label="Sport">
+          ${Object.entries(SPORTS).map(([id, sp]) => `<button class="chip ${choice.sports.includes(id) ? 'on' : ''}" data-sport="${id}" aria-pressed="${choice.sports.includes(id)}">${sp.name}</button>`).join('')}
+        </div>
+        ${choice.sports.map(id => `<p class="sport-why"><strong>${SPORTS[id].name}:</strong> ${SPORTS[id].why}</p>`).join('')}
+      </section>
       <section class="card">
         <h3>Session length</h3>
         ${chips('sessionMinutes', [[10, '10 min'], [15, '15 min'], [20, '20 min'], [30, '30 min']], 'Session length')}
@@ -158,20 +181,28 @@ function planBuilder() {
       <section class="card">
         <h3>What to expect</h3>
         <p>${choice.weeks * choice.daysPerWeek} sessions. Week 1: ${preview.exercises.length} exercises × ${preview.rounds} rounds, ≈ ${fmtMinutes(preview.totalSec)}.</p>
+        <p class="muted small">Your first session for ${esc(sportProfile(choice.sports).name)}:</p>
+        <ul class="ex-list compact thumbs">${preview.exercises.map(e => `<li><span class="mini-fig">${figure(e.id)}</span><a href="#/exercise/${e.id}">${esc(exName(e.id))}</a></li>`).join('')}</ul>
         <p>Work intervals grow, rests shrink, and from halfway you get harder variations. In the last week you'll do, for example, <strong>${esc(exName(previewLast.exercises[0].id))}</strong> for ${previewLast.exercises[0].work}s.</p>
         <p class="muted small">After each session you rate it, and the next sessions adapt.</p>
       </section>
-      ${state.plan && !planProgress(state).finished ? `<p class="callout">This replaces your current plan. Your history and tests are kept.</p>` : ''}
-      <button class="btn primary big" data-act="create">Start this plan</button>
+      ${onlySportChanged()
+        ? `<p class="muted small center">Only your sport changes, so you keep your progress in the current plan.</p>
+           <button class="btn primary big" data-act="create">Update my plan</button>`
+        : `${current ? `<p class="callout">This replaces your current plan. Your history and tests are kept.</p>` : ''}
+           <button class="btn primary big" data-act="create">Start this plan</button>`}
     `);
   }
 
   function onClick(e) {
+    const sport = e.target.closest('[data-sport]');
+    if (sport) { toggleSport(sport.dataset.sport); draw(); return; }
     const chip = e.target.closest('[data-key]');
     if (chip) { choice[chip.dataset.key] = Number(chip.dataset.val); draw(); return; }
     const el = e.target.closest('[data-act="create"]');
     if (el) {
-      update(s => { s.plan = { id: uid(), createdAt: new Date().toISOString(), ...choice, difficulty: 1 }; });
+      if (onlySportChanged()) update(s => { s.plan.sports = [...choice.sports]; });
+      else update(s => { s.plan = { id: uid(), createdAt: new Date().toISOString(), ...choice, difficulty: 1 }; });
       go('#/');
     }
   }
@@ -267,7 +298,7 @@ function progress() {
     <section class="card">
       <div class="week-head"><h3>Current plan</h3><span class="muted">${prog.done} / ${prog.total}</span></div>
       <div class="progress"><div style="width:${(prog.done / prog.total) * 100}%"></div></div>
-      <p class="muted small">${LEVEL_NAMES[state.plan.level]} · ${state.plan.sessionMinutes} min · ${state.plan.daysPerWeek}× per week · ${state.plan.weeks} weeks · intensity ${Math.round((state.plan.difficulty || 1) * 100)}%</p>
+      <p class="muted small">${esc(sportProfile(state.plan.sports).name)} · ${LEVEL_NAMES[state.plan.level]} · ${state.plan.sessionMinutes} min · ${state.plan.daysPerWeek}× per week · ${state.plan.weeks} weeks · intensity ${Math.round((state.plan.difficulty || 1) * 100)}%</p>
     </section>` : ''}
     <section class="card">
       <h3>Test results</h3>
